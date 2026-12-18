@@ -65,7 +65,30 @@ def calculate_budget(company_id: str, estimated_cost: int) -> dict:
 def create_task(company_id: str, title: str, priority: str) -> dict:
     """회사에 TODO 업무를 등록한다. 우선순위는 LOW, MEDIUM, HIGH다."""
     # TODO(Q3): 회사·제목·우선순위를 확인한 뒤 TODO 업무를 추가한다.
-    raise NotImplementedError("create_task 구현 필요")
+    if not valid_text(title) or priority not in ("LOW", "MEDIUM", "HIGH"):
+        return failure("INVALID_INPUT", "제목은 비어 있을 수 없고, 우선순위는 LOW, MEDIUM, HIGH 중 하나여야 합니다.")
 
+    budget_result = get_company_budget(company_id)
+    if not budget_result["ok"]:
+        return budget_result
+    data = load_data() 
+
+    task_id = next_id(data["tasks"],"TASK")
+    task = {
+        "id": task_id,
+        "company_id": company_id,
+        "title": title,
+        "status": "TODO",
+        "priority": priority,
+    }
+    data["tasks"].append(task)
+    save_data(data)
+    return success(
+        id = task["id"],
+        company_id = task["company_id"],
+        title = task["title"],
+        status = task["status"],
+        priority = task["priority"],   
+    )
 
 DOMAIN_TOOLS = (get_company_budget, calculate_budget, create_task)

@@ -32,12 +32,22 @@ def next_id(records, prefix):
 def get_company_budget(company_id: str) -> dict:
     """회사 이름과 가용 예산을 조회한다."""
     # TODO(Q1): 회사 ID로 검색해 회사명과 가용 예산을 조회한다.
-    raise NotImplementedError("get_company_budget 구현 필요")
+    data = load_data()
+    companies = data["companies"]
+    company = find(companies,company_id)
+    if company is None:
+        return failure("NOT_FOUND","회사를 찾을 수 없습니다.")
+    return success(
+        id=company["id"],
+        name=company["name"],
+        available_budget=company["available_budget"],
+    )
 
 
 def calculate_budget(company_id: str, estimated_cost: int) -> dict:
     """예상 비용을 반영한 잔액과 집행 가능 여부를 계산한다."""
     # TODO(Q2): 예상 잔액과 집행 가능 여부를 계산하고 예산은 유지한다.
+
     raise NotImplementedError("calculate_budget 구현 필요")
 
 
